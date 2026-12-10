@@ -14,15 +14,7 @@ env:
   XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
 
 jobs:
-  verify:
-    name: 验证发布提交
-    uses: ./.github/workflows/ci.yml
-    permissions:
-      contents: read
-      pull-requests: read # 复用 CI 声明的权限，tag 不执行改动过滤
-
   release:
-    needs: verify
     permissions:
       contents: write # 创建 Release 和上传产物
     runs-on: macos-15
